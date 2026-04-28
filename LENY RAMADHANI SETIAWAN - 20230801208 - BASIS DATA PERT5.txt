@@ -1,0 +1,130 @@
+NAMA : LENY RAMADHANI SETIAWAN
+NIM  : 20230801208
+TUGAS PRAKTIKUM 5 BASIS DATA
+
+Microsoft Windows [Version 10.0.22631.4317]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Users\ASUS Vivobook>cd/xampp/mysql/bin
+
+C:\xampp\mysql\bin>mysql -u root -p
+Enter password:
+Welcome to the MariaDB monitor.  Commands end with ; or \g.
+Your MariaDB connection id is 8
+Server version: 10.4.32-MariaDB mariadb.org binary distribution
+
+Copyright (c) 2000, 2018, Oracle, MariaDB Corporation Ab and others.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+MariaDB [(none)]> Use orderentry;
+Database changed
+MariaDB [orderentry]> show tables;
++----------------------+
+| Tables_in_orderentry |
++----------------------+
+| customers            |
+| orderitems           |
+| orders               |
+| productnotes         |
+| products             |
+| vendors              |
++----------------------+
+6 rows in set (0.001 sec)
+
+MariaDB [orderentry]> DESC products;
++------------+--------------+------+-----+---------+-------+
+| Field      | Type         | Null | Key | Default | Extra |
++------------+--------------+------+-----+---------+-------+
+| prod_id    | varchar(10)  | NO   | PRI | NULL    |       |
+| prod_name  | varchar(25)  | NO   |     | NULL    |       |
+| prod_price | int(11)      | NO   |     | NULL    |       |
+| prod_desc  | varchar(255) | YES  |     | NULL    |       |
++------------+--------------+------+-----+---------+-------+
+4 rows in set (0.027 sec)
+
+MariaDB [orderentery]> INSERT INTO products(prod_id,prod_name,prod_price,prod_desc) values ('01','blushOn ','200000','skincare');
+Query OK, 1 row affected, 1 warning (0.108 sec)
+
+MariaDB [orderentery]> INSERT INTO products(prod_id,prod_name,prod_price,prod_desc) values ('02','powder','100000','skincare');
+Query OK, 1 row affected, 1 warning (0.041 sec)
+
+MariaDB [orderentery]> INSERT INTO products(prod_id,prod_name,prod_price,prod_desc) values ('03','cushion','185000','skincare');
+Query OK, 1 row affected, 1 warning (0.041 sec)
+
+3 rows in set (0.001 sec)
+MariaDB [orderentery]> INSERT INTO products(prod_id,prod_name,prod_price,prod_desc) values ('04','lipstick','500000','skincare');
+Query OK, 1 row affected, 1 warning (0.002 sec)
+
+4 rows in set (0.001 sec)
+MariaDB [orderentery]> INSERT INTO products(prod_id,prod_name,prod_price,prod_desc) values ('05','highlighter','250000','skincare');
+Query OK, 1 row affected, 1 warning (0.041 sec)
+
+
+MariaDB [orderentry]> select * from products;
++---------+-------------+------------+-----------+
+| prod_id | prod_name   | prod_price | prod_desc |
++---------+-------------+------------+-----------+
+| 01      | blushOn     |     200000 | skincare  |
+| 02      | powder      |     100000 | skincare  |
+| 03      | cushion     |     185000 | skincare  |
+| 04      | lipstick    |     500000 | skincare  |
+| 05      | highlighter |     250000 | skincare  |
++---------+-------------+------------+-----------+
+5 rows in set (0.015 sec)
+
+MariaDB [orderentry]> UPDATE products set prod_desc = 'kecantikan';
+Query OK, 5 rows affected (0.020 sec)
+Rows matched: 5  Changed: 5  Warnings: 0
+
+MariaDB [orderentry]> select * from products;
++---------+-------------+------------+------------+
+| prod_id | prod_name   | prod_price | prod_desc  |
++---------+-------------+------------+------------+
+| 01      | blushOn     |     200000 | kecantikan |
+| 02      | powder      |     100000 | kecantikan |
+| 03      | cushion     |     185000 | kecantikan |
+| 04      | lipstick    |     500000 | kecantikan |
+| 05      | highlighter |     250000 | kecantikan |
++---------+-------------+------------+------------+
+5 rows in set (0.001 sec)
+
+MariaDB [orderentry]> delete from products where prod_id = '05';
+
+Query OK, 1 row affected (0.018 sec)
+
+MariaDB [orderentry]> select * from products;
++---------+-----------+------------+------------+
+| prod_id | prod_name | prod_price | prod_desc  |
++---------+-----------+------------+------------+
+| 01      | blushOn   |     200000 | kecantikan |
+| 02      | powder    |     100000 | kecantikan |
+| 03      | cushion   |     185000 | kecantikan |
+| 04      | lipstick  |     500000 | kecantikan |
++---------+-----------+------------+------------+
+4 rows in set (0.001 sec)
+
+MariaDB [orderentry]> select prod_id,prod_name,prod_desc from products;
++---------+-----------+------------+
+| prod_id | prod_name | prod_desc  |
++---------+-----------+------------+
+| 01      | blushOn   | kecantikan |
+| 02      | powder    | kecantikan |
+| 03      | cushion   | kecantikan |
+| 04      | lipstick  | kecantikan |
++---------+-----------+------------+
+4 rows in set (0.001 sec)
+
+MariaDB [orderentry]> select * from products where prod_desc = 'makeup';
+Empty set (0.008 sec)
+
+MariaDB [orderentry]> select * from products;
++---------+-----------+------------+------------+
+| prod_id | prod_name | prod_price | prod_desc  |
++---------+-----------+------------+------------+
+| 01      | blushOn   |     200000 | kecantikan |
+| 02      | powder    |     100000 | kecantikan |
+| 03      | cushion   |     185000 | kecantikan |
+| 04      | lipstick  |     500000 | kecantikan |
++---------+-----------+------------+------------+
+4 rows in set (0.001 sec)

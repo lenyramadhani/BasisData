@@ -1,0 +1,105 @@
+NAMA : LENY RAMADHANI SETIAWAN
+NIM  : 20230801208
+BASIS DATA 7 TUGAS AKHIR
+
+
+Microsoft Windows [Version 10.0.22631.4317]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Users\ASUS Vivobook>cd/xampp/mysql/bin
+
+C:\xampp\mysql\bin>mysql -u root -p
+Enter password:
+Welcome to the MariaDB monitor.  Commands end with ; or \g.
+Your MariaDB connection id is 12
+Server version: 10.4.32-MariaDB mariadb.org binary distribution
+
+Copyright (c) 2000, 2018, Oracle, MariaDB Corporation Ab and others.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+1. Carilah nama vendor yang harga barangnya termurah. 
+
+MariaDB [(none)]> use orderentry;
+Database changed
+MariaDB [orderentry]> SELECT vend_name, vend_price
+    -> FROM vendors
+    ->  ORDER BY vend_price ASC
+    -> LIMIT 1;
++-----------+------------+
+| vend_name | vend_price |
++-----------+------------+
+| fitri     |    3000.00 |
++-----------+------------+
+1 row in set (0.001 sec)
+
+
+2. tampilkan kota -kota dari vendor product jetpack harganya dibawah 55 . 
+
+MariaDB [orderentry]> SELECT vendors.vend_city
+    -> FROM vendors
+    -> JOIN products ON vendors.vend_id = products.vend_id
+    -> WHERE products.prod_name = 'jetpack' AND products.prod_price < 55;
++-----------+
+| vend_city |
++-----------+
+| Makassar  |
+| Padang    |
++-----------+
+2 rows in set (0.001 sec)
+
+
+3. siapa sajakah customer yang melakukan order tanggal 01-09-2005  
+
+MariaDB [orderentry]> SELECT c.cust_id, c.cust_name, c.cust_city, c.cust_email, c.last_order_date
+    -> FROM orders o
+    -> JOIN customers c ON o.cust_id = CONCAT('C', LPAD(c.cust_id, 3, '0'))
+    -> WHERE o.order_date = '2005-09-01';
++---------+-----------+-----------+--------------------+-----------------+
+| cust_id | cust_name | cust_city | cust_email         | last_order_date |
++---------+-----------+-----------+--------------------+-----------------+
+| 01      | leni      | tangerang | lenyrmdh@gmail.com | 2005-09-01      |
++---------+-----------+-----------+--------------------+-----------------+
+1 row in set (0.001 sec)
+
+
+4. dimanakah alamat lengkap customer(Kota,negara,kodepos) yang melakukan pembelian 
+barang sama dengan customer no 10001 ?  
+
+MariaDB [orderentry]> SELECT c.cust_city, c.cust_country, c.cust_zipcode
+    -> FROM customers c
+    -> JOIN orders o ON c.cust_id = o.cust_id
+    -> JOIN orderitems oi ON o.order_num = oi.order_num
+    -> WHERE oi.prod_id IN (
+    ->     SELECT oi2.prod_id
+    ->     FROM orders o2
+    ->     JOIN orderitems oi2 ON o2.order_num = oi2.order_num
+    ->     WHERE o2.cust_id = '01'  -- Ganti '01' dengan cust_id yang sesuai
+    -> );
++-----------+--------------+--------------+
+| cust_city | cust_country | cust_zipcode |
++-----------+--------------+--------------+
+| tangerang | Indonesia    | 12345        |
+| tangerang | Indonesia    | 12345        |
++-----------+--------------+--------------+
+2 rows in set (0.001 sec)
+
+
+5. siapakah nama customer dan email contaknya , yang paling boros belanja ( dilihat dari 
+pembelian barang paling banyak) ?
+
+MariaDB [orderentry]> SELECT c.cust_name, c.cust_email, SUM(oi.quantity) AS total_quantity
+    -> FROM customers c
+    -> JOIN orders o ON c.cust_id = o.cust_id
+    -> JOIN orderitems oi ON o.order_num = oi.order_num
+    -> GROUP BY c.cust_id
+    -> ORDER BY total_quantity DESC
+    -> LIMIT 1;  -- Mengambil satu customer dengan pembelian terbanyak
++-----------+--------------------+----------------+
+| cust_name | cust_email         | total_quantity |
++-----------+--------------------+----------------+
+| leni      | lenyrmdh@gmail.com |              2 |
++-----------+--------------------+----------------+
+1 row in set (0.001 sec)
+
+MariaDB [orderentry]>

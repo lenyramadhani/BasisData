@@ -1,0 +1,174 @@
+NAMA: LENY RAMADHANI SETIAWAN 
+NIM : 20230801208
+TUGAS PRAKTIKUM PERTEMUAN 4
+
+Microsoft Windows [Version 10.0.22631.4317]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Users\ASUS Vivobook>cd/xampp/mysql/bin
+
+C:\xampp\mysql\bin>mysql -u root -p
+Enter password:
+Welcome to the MariaDB monitor.  Commands end with ; or \g.
+Your MariaDB connection id is 8
+Server version: 10.4.32-MariaDB mariadb.org binary distribution
+
+Copyright (c) 2000, 2018, Oracle, MariaDB Corporation Ab and others.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+MariaDB [(none)]> use Penjualan_Barang;
+Database changed
+MariaDB [Penjualan_Barang]> show tables;
++----------------------------+
+| Tables_in_penjualan_barang |
++----------------------------+
+| barang                     |
+| detail_jual                |
+| nota_penjualan             |
+| pelanggan                  |
++----------------------------+
+4 rows in set (0.001 sec)
+
+MariaDB [Penjualan_Barang]> DESC pelanggan;
++--------------+-------------+------+-----+---------+-------+
+| Field        | Type        | Null | Key | Default | Extra |
++--------------+-------------+------+-----+---------+-------+
+| id_Pelanggan | int(11)     | NO   | PRI | NULL    |       |
+| Nama         | varchar(50) | NO   |     | NULL    |       |
+| Alamat       | varchar(30) | YES  |     | NULL    |       |
+| Pekerjaan    | varchar(20) | YES  |     | NULL    |       |
+| No_Ktp       | int(11)     | NO   |     | NULL    |       |
+| No_telp      | int(11)     | NO   |     | NULL    |       |
++--------------+-------------+------+-----+---------+-------+
+6 rows in set (0.036 sec)
+
+MariaDB [Penjualan_Barang]> Alter Table pelanggan Change Alamat
+AlamatRumah VARCHAR(50);
+Query OK, 0 rows affected (0.039 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+MariaDB [Penjualan_Barang]> DESC pelanggan;
++--------------+-------------+------+-----+---------+-------+
+| Field        | Type        | Null | Key | Default | Extra |
++--------------+-------------+------+-----+---------+-------+
+| id_Pelanggan | int(11)     | NO   | PRI | NULL    |       |
+| Nama         | varchar(50) | NO   |     | NULL    |       |
+| AlamatRumah  | varchar(50) | YES  |     | NULL    |       |
+| Pekerjaan    | varchar(20) | YES  |     | NULL    |       |
+| No_Ktp       | int(11)     | NO   |     | NULL    |       |
+| No_telp      | int(11)     | NO   |     | NULL    |       |
++--------------+-------------+------+-----+---------+-------+
+6 rows in set (0.021 sec)
+
+MariaDB [Penjualan_Barang]> Alter Table pelanggan Modify Nama ch
+ar(30);
+Query OK, 0 rows affected (0.043 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+MariaDB [Penjualan_Barang]> DESC pelanggan;
++--------------+-------------+------+-----+---------+-------+
+| Field        | Type        | Null | Key | Default | Extra |
++--------------+-------------+------+-----+---------+-------+
+| id_Pelanggan | int(11)     | NO   | PRI | NULL    |       |
+| Nama         | char(30)    | YES  |     | NULL    |       |
+| AlamatRumah  | varchar(50) | YES  |     | NULL    |       |
+| Pekerjaan    | varchar(20) | YES  |     | NULL    |       |
+| No_Ktp       | int(11)     | NO   |     | NULL    |       |
+| No_telp      | int(11)     | NO   |     | NULL    |       |
++--------------+-------------+------+-----+---------+-------+
+6 rows in set (0.032 sec)
+
+MariaDB [Penjualan_Barang]> Alter Table pelanggan Add Kode_pos i
+nt(11);
+Query OK, 0 rows affected (0.008 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+MariaDB [Penjualan_Barang]> DESC pelanggan;
++--------------+-------------+------+-----+---------+-------+
+| Field        | Type        | Null | Key | Default | Extra |
++--------------+-------------+------+-----+---------+-------+
+| id_Pelanggan | int(11)     | NO   | PRI | NULL    |       |
+| Nama         | char(30)    | YES  |     | NULL    |       |
+| AlamatRumah  | varchar(50) | YES  |     | NULL    |       |
+| Pekerjaan    | varchar(20) | YES  |     | NULL    |       |
+| No_Ktp       | int(11)     | NO   |     | NULL    |       |
+| No_telp      | int(11)     | NO   |     | NULL    |       |
+| Kode_pos     | int(11)     | YES  |     | NULL    |       |
++--------------+-------------+------+-----+---------+-------+
+7 rows in set (0.028 sec)
+
+MariaDB [Penjualan_Barang]> show tables;
++----------------------------+
+| Tables_in_penjualan_barang |
++----------------------------+
+| barang                     |
+| detail_jual                |
+| nota_penjualan             |
+| pelanggan                  |
++----------------------------+
+4 rows in set (0.001 sec)
+
+MariaDB [Penjualan_Barang]> CREATE TABLE contact_customer(
+    -> Id_cust VARCHAR(5),
+    -> HP1 VARCHAR(20),
+    -> HP2 VARCHAR (20));
+Query OK, 0 rows affected (0.016 sec)
+
+MariaDB [Penjualan_Barang]> DESC contact_customer;
++---------+-------------+------+-----+---------+-------+
+| Field   | Type        | Null | Key | Default | Extra |
++---------+-------------+------+-----+---------+-------+
+| Id_cust | varchar(5)  | YES  |     | NULL    |       |
+| HP1     | varchar(20) | YES  |     | NULL    |       |
+| HP2     | varchar(20) | YES  |     | NULL    |       |
++---------+-------------+------+-----+---------+-------+
+3 rows in set (0.025 sec)
+
+MariaDB [Penjualan_Barang]> Alter Table contact_customer Change
+Id_cust Id_customer VARCHAR(5);
+Query OK, 0 rows affected (0.013 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+MariaDB [Penjualan_Barang]> DESC contact_customer;
++-------------+-------------+------+-----+---------+-------+
+| Field       | Type        | Null | Key | Default | Extra |
++-------------+-------------+------+-----+---------+-------+
+| Id_customer | varchar(5)  | YES  |     | NULL    |       |
+| HP1         | varchar(20) | YES  |     | NULL    |       |
+| HP2         | varchar(20) | YES  |     | NULL    |       |
++-------------+-------------+------+-----+---------+-------+
+3 rows in set (0.034 sec)
+
+MariaDB [Penjualan_Barang]> Alter Table contact_customer Modify
+HP1 int(11);
+Query OK, 0 rows affected (0.044 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+MariaDB [Penjualan_Barang]> DESC contact_customer;
++-------------+-------------+------+-----+---------+-------+
+| Field       | Type        | Null | Key | Default | Extra |
++-------------+-------------+------+-----+---------+-------+
+| Id_customer | varchar(5)  | YES  |     | NULL    |       |
+| HP1         | int(11)     | YES  |     | NULL    |       |
+| HP2         | varchar(20) | YES  |     | NULL    |       |
++-------------+-------------+------+-----+---------+-------+
+3 rows in set (0.024 sec)
+
+MariaDB [Penjualan_Barang]> Alter Table contact_customer Add Ala
+matCustomer VARCHAR(30);
+Query OK, 0 rows affected (0.014 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+MariaDB [Penjualan_Barang]> DESC contact_customer;
++----------------+-------------+------+-----+---------+-------+
+| Field          | Type        | Null | Key | Default | Extra |
++----------------+-------------+------+-----+---------+-------+
+| Id_customer    | varchar(5)  | YES  |     | NULL    |       |
+| HP1            | int(11)     | YES  |     | NULL    |       |
+| HP2            | varchar(20) | YES  |     | NULL    |       |
+| AlamatCustomer | varchar(30) | YES  |     | NULL    |       |
++----------------+-------------+------+-----+---------+-------+
+4 rows in set (0.021 sec)
+
+MariaDB [Penjualan_Barang]>

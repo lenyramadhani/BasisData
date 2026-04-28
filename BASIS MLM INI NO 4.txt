@@ -1,0 +1,48 @@
+
+4. Operasikan perintah SQL untuk : 
+
+Kasus 1 :
+   i. Mahasiswa melihat KRS 
+  ii. Mahasiswa melihat Jadwal
+ iii. Mahasiswa melihat DPA nya
+ 
+MariaDB [praktikum11]> SELECT m.Nama, d.Nama_Dosen, k.Semester
+    -> FROM krs k
+    -> JOIN mahasiswa m ON k.Mahasiswa_Id = m.Id
+    -> JOIN dosen d ON k.Dosen_Id = d.Id;
++-------+------------+----------+
+| Nama  | Nama_Dosen | Semester |
++-------+------------+----------+
+| Ali   | Dr. Ahmad  |        1 |
+| Budi  | Dr. Budi   |        2 |
+| Citra | Dr. Citra  |        3 |
++-------+------------+----------+
+3 rows in set (0.001 sec)
+
+MariaDB [praktikum11]> SELECT m.Nama, k.Nama_Kelas, jk.Hari, jk.Jam
+    -> FROM jadwal_kuliah jk
+    -> JOIN kelas k ON jk.Kelas_Id = k.Id
+    -> JOIN krs kr ON kr.Semester = k.Semester
+    -> JOIN mahasiswa m ON m.Id = kr.Mahasiswa_Id
+    -> WHERE m.Id = 1;  -- ganti 1 dengan Id mahasiswa yang ingin dilihat
++------+------------+-------+----------+
+| Nama | Nama_Kelas | Hari  | Jam      |
++------+------------+-------+----------+
+| Ali  | Kelas A    | Senin | 08:00:00 |
++------+------------+-------+----------+
+1 row in set (0.007 sec)
+
+MariaDB [praktikum11]> SELECT m.Nama, d.Nama_Dosen, dpa.Tahun_akademik
+    -> FROM dpa
+    -> JOIN mahasiswa m ON dpa.Mahasiswa_Id = m.Id
+    -> JOIN dosen d ON dpa.Dosen_Id = d.Id;
++-------+------------+----------------+
+| Nama  | Nama_Dosen | Tahun_akademik |
++-------+------------+----------------+
+| Ali   | Dr. Ahmad  | 2024/2025      |
+| Budi  | Dr. Budi   | 2024/2025      |
+| Citra | Dr. Citra  | 2024/2025      |
++-------+------------+----------------+
+3 rows in set (0.002 sec)
+
+MariaDB [praktikum11]> 

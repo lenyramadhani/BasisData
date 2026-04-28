@@ -1,0 +1,148 @@
+Microsoft Windows [Version 10.0.22631.4169]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Users\ASUS Vivobook>cd/xampp/mysql/bin
+
+C:\xampp\mysql\bin>mysql -u root -p
+Enter password:
+Welcome to the MariaDB monitor.  Commands end with ; or \g.
+Your MariaDB connection id is 10
+Server version: 10.4.32-MariaDB mariadb.org binary distribution
+
+Copyright (c) 2000, 2018, Oracle, MariaDB Corporation Ab and others.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+MariaDB [(none)]> use orderEnrty;
+ERROR 1049 (42000): Unknown database 'orderenrty'
+MariaDB [(none)]> show databases;
++--------------------+
+| Database           |
++--------------------+
+| information_schema |
+| mysql              |
+| nama_database      |
+| orderentry         |
+| performance_schema |
+| phpmyadmin         |
+| praktikum          |
+| test               |
++--------------------+
+8 rows in set (0.044 sec)
+
+MariaDB [(none)]> Use orderentry;
+Database changed
+MariaDB [orderentry]> CREATE TABLE vendors(
+    -> vend_id CHAR(4) NOT NULL PRIMARY KEY ,
+    -> vend_name VARCHAR(25) NOT NULL,
+    -> vend_address VARCHAR(30),
+    -> vend_city VARCHAR(20),
+    -> vend_state VARCHAR(5),
+    -> vend_zip VARCHAR(7),
+    -> vend_country VARCHAR(15));
+Query OK, 0 rows affected (0.015 sec)
+
+MariaDB [orderentry]> CREATE TABLE customers(
+    -> cust_id CHAR(4) NOT NULL PRIMARY KEY ,
+    -> cust_name VARCHAR(25) NOT NULL,
+    -> Bye
+Ctrl-C -- exit!
+
+C:\xampp\mysql\bin>mysql -u root -p
+Enter password:
+Welcome to the MariaDB monitor.  Commands end with ; or \g.
+Your MariaDB connection id is 11
+Server version: 10.4.32-MariaDB mariadb.org binary distribution
+
+Copyright (c) 2000, 2018, Oracle, MariaDB Corporation Ab and others.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+MariaDB [(none)]>  Use orderentry;
+Database changed
+MariaDB [orderentry]> CREATE TABLE vendors(
+    -> vend_id CHAR(4) NOT NULL PRIMARY KEY ,
+    -> vend_name VARCHAR(25) NOT NULL,
+    -> vend_address VARCHAR(30),
+    -> vend_city VARCHAR(20),
+    -> vend_state VARCHAR(5),
+    -> vend_zip VARCHAR(7),
+    -> vend_country VARCHAR(15));
+ERROR 1050 (42S01): Table 'vendors' already exists
+MariaDB [orderentry]> CREATE TABLE customers(
+    -> cust_id CHAR(4) NOT NULL PRIMARY KEY ,
+    -> cust_name VARCHAR(25) NOT NULL,
+    -> cust_address VARCHAR(30) NULL,
+    -> cust_city VARCHAR(25) NULL,
+    -> cust_state VARCHAR(5) NULL,
+    -> cust_zip VARCHAR(5) NULL,
+    -> cust_country VARCHAR(20) NULL,
+    -> cust_contact VARCHAR(25) NULL,
+    -> cust_email VARCHAR(30) NULL);
+Query OK, 0 rows affected (0.018 sec)
+
+MariaDB [orderentry]> show tables;
++----------------------+
+| Tables_in_orderentry |
++----------------------+
+| customers            |
+| vendors              |
++----------------------+
+2 rows in set (0.001 sec)
+
+MariaDB [orderentry]> CREATE TABLE products(
+    -> prod_id VARCHAR(10) NOT NULL PRIMARY KEY,
+    -> vend_id CHAR(4) NOT NULL,
+    -> prod_name VARCHAR(25) NOT NULL,
+    -> prod_price INT NOT NULL,
+    -> prod_desc VARCHAR(255) NULL);
+Query OK, 0 rows affected (0.017 sec)
+
+MariaDB [orderentry]> CREATE TABLE orders(
+    -> order_num INT NOT NULL,
+    -> order_date DATE NOT NULL,
+    -> cust_id CHAR(5) NOT NULL,
+    -> PRIMARY KEY(order_num));
+Query OK, 0 rows affected (0.017 sec)
+
+MariaDB [orderentry]> CREATE TABLE productnotes(
+    -> note_id CHAR(3) NOT NULL,
+    -> prod_id VARCHAR(10) NOT NULL,
+    -> note_date DATE NOT NULL;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near '' at line 4
+MariaDB [orderentry]>  CREATE TABLE productnotes(
+    -> note_id CHAR(3) NOT NULL,
+    -> prod_id VARCHAR(10) NOT NULL,
+    -> note_date DATE NOT NULL,
+    -> note_text VARCHAR(200) NULL,
+    -> PRIMARY KEY (note_id),
+    -> FOREIGN KEY (prod_id) REFERENCES products (prod_id));
+Query OK, 0 rows affected (0.044 sec)
+
+MariaDB [orderentry]> CREATE TABLE orderitems(
+    -> order_num INT NOT NULL,
+    -> order
+    -> ;
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MariaDB server version for the right syntax to use near 'order' at line 3
+MariaDB [orderentry]>  CREATE TABLE orderitems(
+    -> order_num INT NOT NULL,
+    -> order_item INT NOT NULL,
+    -> prod_id VARCHAR(10) NOT NULL,
+    -> quantity INT NOT NULL,
+    -> PRIMARY KEY (order_num, order_item));
+Query OK, 0 rows affected (0.017 sec)
+
+MariaDB [orderentry]> Show tables;
++----------------------+
+| Tables_in_orderentry |
++----------------------+
+| customers            |
+| orderitems           |
+| orders               |
+| productnotes         |
+| products             |
+| vendors              |
++----------------------+
+6 rows in set (0.001 sec)
+
+MariaDB [orderentry]

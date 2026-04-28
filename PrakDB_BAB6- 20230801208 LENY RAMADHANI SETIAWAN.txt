@@ -1,0 +1,401 @@
+LENY RAMADHANI SETIAWAN 
+20230801208
+TUGAS BASIS DATA 6
+
+
+Microsoft Windows [Version 10.0.22631.4317]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Users\ASUS Vivobook>cd/xampp/mysql/bin
+
+C:\xampp\mysql\bin>mysql -u root -p
+Enter password:
+Welcome to the MariaDB monitor.  Commands end with ; or \g.
+Your MariaDB connection id is 8
+Server version: 10.4.32-MariaDB mariadb.org binary distribution
+
+Copyright (c) 2000, 2018, Oracle, MariaDB Corporation Ab and others.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+MariaDB [(none)]> Use orderentry
+Database changed
+MariaDB [orderentry]> show databases;
++--------------------+
+| Database           |
++--------------------+
+| information_schema |
+| mysql              |
+| nama_database      |
+| orderentry         |
+| penjualan_barang   |
+| performance_schema |
+| phpmyadmin         |
+| praktikum          |
+| test               |
++--------------------+
+9 rows in set (0.039 sec)
+
+MariaDB [orderentry]> show tables;
++----------------------+
+| Tables_in_orderentry |
++----------------------+
+| customers            |
+| orderitems           |
+| orders               |
+| productnotes         |
+| products             |
+| vendors              |
++----------------------+
+6 rows in set (0.001 sec)
+
+MariaDB [orderentry]> desc customers;
++--------------+-------------+------+-----+---------+-------+
+| Field        | Type        | Null | Key | Default | Extra |
++--------------+-------------+------+-----+---------+-------+
+| cust_id      | char(4)     | NO   | PRI | NULL    |       |
+| cust_name    | varchar(25) | NO   |     | NULL    |       |
+| cust_address | varchar(30) | YES  |     | NULL    |       |
+| cust_city    | varchar(25) | YES  |     | NULL    |       |
+| cust_state   | varchar(5)  | YES  |     | NULL    |       |
+| cust_zip     | varchar(5)  | YES  |     | NULL    |       |
+| cust_country | varchar(20) | YES  |     | NULL    |       |
+| cust_contact | varchar(25) | YES  |     | NULL    |       |
+| cust_email   | varchar(30) | YES  |     | NULL    |       |
++--------------+-------------+------+-----+---------+-------+
+9 rows in set (0.038 sec)
+
+MariaDB [orderentry]> INSERT INTO customers (cust_id,cust_name,cust_city,cust_email)
+    ->  values ("01","leni","tangerang","lenyrmdh@gmail.com"),
+    -> ("02","vania","jakarta","vaniarhmwt@gmail.com"),
+    ->  ("03","anel","bandung","anelsftri@gmail.com"),
+    -> ("04","andini","bogor","andinilrsat@gmail.com"),
+    -> ("05","tama","malang","tamaadam@gmail.com");
+Query OK, 5 rows affected (0.009 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+MariaDB [orderentry]> SELECT * FROM customers;
++---------+-----------+-----------+-----------------------+
+| cust_id | cust_name | cust_city | cust_email            |
++---------+-----------+-----------+-----------------------+
+| 01      | leni      | tangerang | lenyrmdh@gmail.com    |
+| 02      | vania     | jakarta   | vaniarhmwt@gmail.com  |
+| 03      | anel      | bandung   | anelsftri@gmail.com   |
+| 04      | andini    | bogor     | andinilrsat@gmail.com |
+| 05      | tama      | malang    | tamaadam@gmail.com    |
++---------+-----------+-----------+-----------------------+
+5 rows in set (0.001 sec)
+
+
+
+MariaDB [orderentry]>  desc orderitems;
++------------+-------------+------+-----+---------+-------+
+| Field      | Type        | Null | Key | Default | Extra |
++------------+-------------+------+-----+---------+-------+
+| order_num  | int(11)     | NO   | PRI | NULL    |       |
+| order_item | int(11)     | NO   | PRI | NULL    |       |
+| prod_id    | varchar(10) | NO   |     | NULL    |       |
+| quantity   | int(11)     | NO   |     | NULL    |       |
++------------+-------------+------+-----+---------+-------+
+4 rows in set (0.039 sec)
+
+
+MariaDB [orderentry]> INSERT INTO orderitems (order_num,order_item,prod_id,quantity)
+    -> values ("2421", "laptop", "001", "2"),
+    -> ("2422", "Charger", "002", "1"),
+    -> ("2425", "Webcam", "005", "2"),
+    -> ("2424", "USB", "004", "3"),
+    -> ("2423", "Mouse", "003", "3");
+Query OK, 5 rows affected, 5 warnings (0.079 sec)
+Records: 5  Duplicates: 0  Warnings: 5
+
+MariaDB [orderentry]> SELECT * FROM orderitems;
++-----------+------------+---------+----------+
+| order_num | order_item | prod_id | quantity |
++-----------+------------+---------+----------+
+|      2421 | Laptop     | 001     |        2 |
+|      2422 | Charger    | 002     |        1 |
+|      2423 | Mouse      | 003     |        3 |
+|      2424 | USB        | 004     |        3 |
+|      2425 | Webcam     | 005     |        2 |
++-----------+------------+---------+----------+
+5 rows in set (0.001 sec)
+MariaDB [orderentry]> desc products;
++------------+--------------+------+-----+---------+-------+
+| Field      | Type         | Null | Key | Default | Extra |
++------------+--------------+------+-----+---------+-------+
+| prod_id    | varchar(10)  | NO   | PRI | NULL    |       |
+| prod_name  | varchar(25)  | NO   |     | NULL    |       |
+| prod_price | int(11)      | NO   |     | NULL    |       |
+| prod_desc  | varchar(255) | YES  |     | NULL    |       |
++------------+--------------+------+-----+---------+-------+
+4 rows in set (0.040 sec)
+
+MariaDB [orderentery]> INSERT INTO products(prod_id,prod_name,prod_price,prod_desc) values ('01','blushOn ','200000','skincare');
+Query OK, 1 row affected, 1 warning (0.108 sec)
+
+MariaDB [orderentery]> INSERT INTO products(prod_id,prod_name,prod_price,prod_desc) values ('02','powder','100000','skincare');
+Query OK, 1 row affected, 1 warning (0.041 sec)
+
+MariaDB [orderentery]> INSERT INTO products(prod_id,prod_name,prod_price,prod_desc) values ('03','cushion','185000','skincare');
+Query OK, 1 row affected, 1 warning (0.041 sec)
+
+3 rows in set (0.001 sec)
+MariaDB [orderentery]> INSERT INTO products(prod_id,prod_name,prod_price,prod_desc) values ('04','lipstick','500000','skincare');
+Query OK, 1 row affected, 1 warning (0.002 sec)
+
+4 rows in set (0.001 sec)
+MariaDB [orderentery]> INSERT INTO products(prod_id,prod_name,prod_price,prod_desc) values ('05','highlighter','250000','skincare');
+Query OK, 1 row affected, 1 warning (0.041 sec)
+
+MariaDB [orderentry]> SELECT * FROM products;
++---------+-----------+------------+------------+
+| prod_id | prod_name | prod_price | prod_desc  |
++---------+-----------+------------+------------+
+| 01      | blushOn   |     200000 | kecantikan |
+| 02      | powder    |     100000 | kecantikan |
+| 03      | cushion   |     185000 | kecantikan |
+| 04      | lipstick  |     500000 | kecantikan |
++---------+-----------+------------+------------+
+4 rows in set (0.001 sec)
+
+MariaDB [orderentry]> desc vendor;
+ERROR 1146 (42S02): Table 'orderentry.vendor' doesn't exist
+MariaDB [orderentry]> desc vendors;
++--------------+-------------+------+-----+---------+-------+
+| Field        | Type        | Null | Key | Default | Extra |
++--------------+-------------+------+-----+---------+-------+
+| vend_id      | char(4)     | NO   | PRI | NULL    |       |
+| vend_name    | varchar(25) | NO   |     | NULL    |       |
+| vend_address | varchar(30) | YES  |     | NULL    |       |
+| vend_city    | varchar(20) | YES  |     | NULL    |       |
+| vend_state   | varchar(5)  | YES  |     | NULL    |       |
+| vend_zip     | varchar(7)  | YES  |     | NULL    |       |
+| vend_country | varchar(15) | YES  |     | NULL    |       |
++--------------+-------------+------+-----+---------+-------+
+7 rows in set (0.048 sec)
+
+MariaDB [orderentry]> INSERT INTO vendors (vend_id,vend_name,vend_city,vend_country)
+    -> values ("11","ley","jakarta","indonesia"),
+    -> ("12","lara","tangerang","indonesia"),
+    -> ("13","wati","jogja","indonesia"),
+    -> ("14","fitri","bandung","indonesia"),
+    -> ("15","putra","bali","indonesia");
+Query OK, 5 rows affected (0.009 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+MariaDB [orderentry]> SELECT * FROM vendors;
++---------+-----------+-----------+--------------+
+| vend_id | vend_name | vend_city | vend_country |
++---------+-----------+-----------+--------------+
+| 11      | ley       | jakarta   | indonesia    |
+| 12      | lara      | tangerang | indonesia    |
+| 13      | wati      | jogja     | indonesia    |
+| 14      | fitri     | bandung   | indonesia    |
+| 15      | putra     | bali      | indonesia    |
++---------+-----------+-----------+--------------+
+5 rows in set (0.001 sec)
+
+TUGAS 
+-----
+
+MariaDB [orderentry]> desc customers;
++------------+-------------+------+-----+---------+-------+
+| Field      | Type        | Null | Key | Default | Extra |
++------------+-------------+------+-----+---------+-------+
+| cust_id    | char(4)     | NO   | PRI | NULL    |       |
+| cust_name  | varchar(25) | NO   |     | NULL    |       |
+| cust_city  | varchar(25) | YES  |     | NULL    |       |
+| cust_email | varchar(30) | YES  |     | NULL    |       |
++------------+-------------+------+-----+---------+-------+
+4 rows in set (0.031 sec)
+
+MariaDB [orderentry]> SELECT * FROM customers;
++---------+-----------+-----------+-----------------------+
+| cust_id | cust_name | cust_city | cust_email            |
++---------+-----------+-----------+-----------------------+
+| 01      | leni      | tangerang | lenyrmdh@gmail.com    |
+| 02      | vania     | jakarta   | vaniarhmwt@gmail.com  |
+| 03      | anel      | bandung   | anelsftri@gmail.com   |
+| 04      | andini    | bogor     | andinilrsat@gmail.com |
+| 05      | tama      | malang    | tamaadam@gmail.com    |
++---------+-----------+-----------+-----------------------+
+5 rows in set (0.008 sec)
+
+MariaDB [orderentry]> SELECT * FROM customers ORDER BY cust_name ASC;
++---------+-----------+-----------+-----------------------+
+| cust_id | cust_name | cust_city | cust_email            |
++---------+-----------+-----------+-----------------------+
+| 04      | andini    | bogor     | andinilrsat@gmail.com |
+| 03      | anel      | bandung   | anelsftri@gmail.com   |
+| 01      | leni      | tangerang | lenyrmdh@gmail.com    |
+| 05      | tama      | malang    | tamaadam@gmail.com    |
+| 02      | vania     | jakarta   | vaniarhmwt@gmail.com  |
++---------+-----------+-----------+-----------------------+
+5 rows in set (0.001 sec)
+
+MariaDB [orderentry]> desc vendors;
++--------------+-------------+------+-----+---------+-------+
+| Field        | Type        | Null | Key | Default | Extra |
++--------------+-------------+------+-----+---------+-------+
+| vend_id      | char(4)     | NO   | PRI | NULL    |       |
+| vend_name    | varchar(25) | NO   |     | NULL    |       |
+| vend_city    | varchar(20) | YES  |     | NULL    |       |
+| vend_country | varchar(15) | YES  |     | NULL    |       |
++--------------+-------------+------+-----+---------+-------+
+4 rows in set (0.027 sec)
+
+MariaDB [orderentry]> SELECT * FROM vendors;
++---------+-----------+-----------+--------------+
+| vend_id | vend_name | vend_city | vend_country |
++---------+-----------+-----------+--------------+
+| 11      | ley       | jakarta   | indonesia    |
+| 12      | lara      | tangerang | indonesia    |
+| 13      | wati      | jogja     | indonesia    |
+| 14      | fitri     | bandung   | indonesia    |
+| 15      | putra     | bali      | indonesia    |
++---------+-----------+-----------+--------------+
+5 rows in set (0.001 sec)
+
+MariaDB [orderentry]> SELECT *, (SELECT COUNT(*) FROM vendors) AS total_vendors
+    -> FROM vendors
+    -> ORDER BY vend_name DESC;
++---------+-----------+-----------+--------------+---------------+
+| vend_id | vend_name | vend_city | vend_country | total_vendors |
++---------+-----------+-----------+--------------+---------------+
+| 13      | wati      | jogja     | indonesia    |             5 |
+| 15      | putra     | bali      | indonesia    |             5 |
+| 11      | ley       | jakarta   | indonesia    |             5 |
+| 12      | lara      | tangerang | indonesia    |             5 |
+| 14      | fitri     | bandung   | indonesia    |             5 |
++---------+-----------+-----------+--------------+---------------+
+5 rows in set (0.001 sec)
+
+MariaDB [orderentry]> desc orderitems;
++------------+-------------+------+-----+---------+-------+
+| Field      | Type        | Null | Key | Default | Extra |
++------------+-------------+------+-----+---------+-------+
+| order_num  | int(11)     | NO   | PRI | NULL    |       |
+| order_item | varchar(50) | NO   | PRI | NULL    |       |
+| prod_id    | varchar(10) | NO   |     | NULL    |       |
+| quantity   | int(11)     | NO   |     | NULL    |       |
++------------+-------------+------+-----+---------+-------+
+4 rows in set (0.041 sec)
+
+MariaDB [orderentry]> SELECT * FROM orderitems;
++-----------+------------+---------+----------+
+| order_num | order_item | prod_id | quantity |
++-----------+------------+---------+----------+
+|      2421 | Laptop     | 001     |        2 |
+|      2422 | Charger    | 002     |        1 |
+|      2423 | Mouse      | 003     |        3 |
+|      2424 | USB        | 004     |        3 |
+|      2425 | Webcam     | 005     |        2 |
++-----------+------------+---------+----------+
+5 rows in set (0.001 sec)
+
+MariaDB [orderentry]> SELECT * FROM orderitems
+    -> ORDER BY quantity DESC;
++-----------+------------+---------+----------+
+| order_num | order_item | prod_id | quantity |
++-----------+------------+---------+----------+
+|      2423 | Mouse      | 003     |        3 |
+|      2424 | USB        | 004     |        3 |
+|      2421 | Laptop     | 001     |        2 |
+|      2425 | Webcam     | 005     |        2 |
+|      2422 | Charger    | 002     |        1 |
++-----------+------------+---------+----------+
+5 rows in set (0.001 sec)
+
+MariaDB [orderentry]> SELECT
+    ->     COUNT(quantity) AS banyaknya,
+    ->     SUM(quantity) AS total,
+    ->     AVG(quantity) AS rata_rata,
+    ->     MIN(quantity) AS jumlah_minimal,
+    ->     MAX(quantity) AS jumlah_maksimal
+    -> FROM orderitems;
++-----------+-------+-----------+----------------+-----------------+
+| banyaknya | total | rata_rata | jumlah_minimal | jumlah_maksimal |
++-----------+-------+-----------+----------------+-----------------+
+|         5 |    11 |    2.2000 |              1 |               3 |
++-----------+-------+-----------+----------------+-----------------+
+1 row in set (0.001 sec)
+
+MariaDB [orderentry]> SELECT order_num, SUM(quantity) AS total_quantity
+    -> FROM orderitems
+    -> GROUP BY order_num
+    -> HAVING total_quantity BETWEEN 5 AND 10;
+Empty set (0.002 sec)
+
+MariaDB [orderentry]> SELECT * FROM orderitems;
++-----------+------------+---------+----------+
+| order_num | order_item | prod_id | quantity |
++-----------+------------+---------+----------+
+|      2421 | Laptop     | 001     |        2 |
+|      2422 | Charger    | 002     |        1 |
+|      2423 | Mouse      | 003     |        3 |
+|      2424 | USB        | 004     |        3 |
+|      2425 | Webcam     | 005     |        2 |
++-----------+------------+---------+----------+
+5 rows in set (0.001 sec)
+
+MariaDB [orderentry]> SELECT * FROM vendors;
++---------+-----------+-----------+--------------+
+| vend_id | vend_name | vend_city | vend_country |
++---------+-----------+-----------+--------------+
+| 11      | ley       | jakarta   | indonesia    |
+| 12      | lara      | tangerang | indonesia    |
+| 13      | wati      | jogja     | indonesia    |
+| 14      | fitri     | bandung   | indonesia    |
+| 15      | putra     | bali      | indonesia    |
++---------+-----------+-----------+--------------+
+5 rows in set (0.001 sec)
+
+MariaDB [orderentry]> SELECT vend_id, vend_name, vend_city, vend_country
+    -> FROM vendors
+    -> WHERE vend_country = 'USA';
+Empty set (0.001 sec)
+
+ERROR 1054 (42S22): Unknown column 'p.vend_id' in 'on clause'
+MariaDB [orderentry]> SELECT * FROM products;
++---------+-----------+------------+------------+
+| prod_id | prod_name | prod_price | prod_desc  |
++---------+-----------+------------+------------+
+| 01      | blushOn   |     200000 | kecantikan |
+| 02      | powder    |     100000 | kecantikan |
+| 03      | cushion   |     185000 | kecantikan |
+| 04      | lipstick  |     500000 | kecantikan |
++---------+-----------+------------+------------+
+4 rows in set (0.001 sec)
+
+MariaDB [orderentry]> SELECT prod_name AS nama_produk, NULL AS nama_vendor
+    -> FROM products
+    -> WHERE prod_name LIKE '%p%'
+    -> UNION
+    -> SELECT NULL AS nama_produk, vend_name AS nama_vendor
+    -> FROM vendors
+    -> WHERE vend_name LIKE '%p%';
++-------------+-------------+
+| nama_produk | nama_vendor |
++-------------+-------------+
+| powder      | NULL        |
+| lipstick    | NULL        |
+| NULL        | putra       |
++-------------+-------------+
+3 rows in set (0.001 sec)
+
+
+MariaDB [orderentry]> SELECT prod_name AS nama_produk, prod_price AS harga
+    -> FROM products;
++-------------+--------+
+| nama_produk | harga  |
++-------------+--------+
+| blushOn     | 200000 |
+| powder      | 100000 |
+| cushion     | 185000 |
+| lipstick    | 500000 |
++-------------+--------+
+4 rows in set (0.001 sec)
+
+
+

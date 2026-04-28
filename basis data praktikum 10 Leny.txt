@@ -1,0 +1,173 @@
+basis data praktikum 10
+Leny Ramadhani Setiawan
+20230801208
+
+Microsoft Windows [Version 10.0.22631.4460]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Users\ASUS Vivobook>cd/xampp/mysql/bin
+
+C:\xampp\mysql\bin>mysql -u "lenyrmdh" -p
+Enter password: ***********
+Welcome to the MariaDB monitor.  Commands end with ; or \g.
+Your MariaDB connection id is 13
+Server version: 10.4.32-MariaDB mariadb.org binary distribution
+
+Copyright (c) 2000, 2018, Oracle, MariaDB Corporation Ab and others.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+MariaDB [(none)]> show databases;
++--------------------+
+| Database           |
++--------------------+
+| information_schema |
+| mysql              |
+| nama_database      |
+| orderentry         |
+| penjualan_barang   |
+| performance_schema |
+| phpmyadmin         |
+| praktikum          |
+| praktikum10_leny   |
+| test               |
++--------------------+
+10 rows in set (0.001 sec)
+
+MariaDB [(none)]> use praktikum10_leny;
+Database changed
+
+MariaDB [praktikum10_leny]>  CREATE TABLE T_Provinsi (
+    ->  Kode_Provinsi CHAR(2) PRIMARY KEY,
+    ->  Nama_Provinsi VARCHAR(50) NOT NULL,
+    ->  Kota VARCHAR(50) NOT NULL);
+Query OK, 0 rows affected (0.016 sec)
+
+MariaDB [praktikum10_leny]> desc T_Provinsi;
++---------------+-------------+------+-----+---------+-------+
+| Field         | Type        | Null | Key | Default | Extra |
++---------------+-------------+------+-----+---------+-------+
+| Kode_Provinsi | char(2)     | NO   | PRI | NULL    |       |
+| Nama_Provinsi | varchar(50) | NO   |     | NULL    |       |
+| Kota          | varchar(50) | NO   |     | NULL    |       |
++---------------+-------------+------+-----+---------+-------+
+3 rows in set (0.027 sec)
+
+MariaDB [praktikum10_leny]> CREATE TABLE T_Identitas (
+    ->     Id_Identitas CHAR(12) NOT NULL,
+    ->     Name VARCHAR(40) NOT NULL,
+    ->     Gender ENUM('M', 'F') NOT NULL,
+    ->     Place VARCHAR(40) NOT NULL,
+    ->     Birthday DATE NOT NULL,
+    ->     Address VARCHAR(50) NOT NULL,
+    ->     Id_Provinsi CHAR(2), -- Sesuaikan tipe data dengan Kode_Provinsi
+    ->     About TEXT,
+    ->     PRIMARY KEY (Id_Identitas),
+    ->     FOREIGN KEY (Id_Provinsi) REFERENCES T_Provinsi(Kode_Provinsi) -- Gunakan Kode_Provinsi sebagai referensi
+    -> );
+Query OK, 0 rows affected (0.049 sec)
+
+MariaDB [praktikum10_leny]> DESC T_Identitas;
++--------------+---------------+------+-----+---------+-------+
+| Field        | Type          | Null | Key | Default | Extra |
++--------------+---------------+------+-----+---------+-------+
+| Id_Identitas | char(12)      | NO   | PRI | NULL    |       |
+| Name         | varchar(40)   | NO   |     | NULL    |       |
+| Gender       | enum('M','F') | NO   |     | NULL    |       |
+| Place        | varchar(40)   | NO   |     | NULL    |       |
+| Birthday     | date          | NO   |     | NULL    |       |
+| Address      | varchar(50)   | NO   |     | NULL    |       |
+| Id_Provinsi  | char(2)       | YES  | MUL | NULL    |       |
+| About        | text          | YES  |     | NULL    |       |
++--------------+---------------+------+-----+---------+-------+
+8 rows in set (0.034 sec)
+
+MariaDB [praktikum10_leny]> SELECT * FROM t_identitas;
++--------------+-----------+--------+----------------+------------+---------------------------+-------------+--------------------------------------+--------------+
+| Id_Identitas | Name      | Gender | Place          | Birthday   | Address                   | Id_Provinsi | About					No Telp
+              | No_Telp      |
++--------------+-----------+--------+----------------+------------+---------------------------+-------------+--------------------------------------+--------------+
+| 000000000001 | Setiorini | F      | Lampung Tengah | 2001-05-10 | Jl. Pahlawan No. 10       | 02          | Mahasiswa jurusan Teknik Informatika | 081234567890 |
+| 000000000002 | Andi      | M      | Bandar Lampung | 1999-11-25 | Jl. Merdeka No. 20        | 01          | Mahasiswa jurusan Ekonomi            | 081298765432 |
+| 000000000003 | Budi      | M      | Bekasi         | 2000-03-15 | Jl. Kartini No. 5         | 04          | Mahasiswa jurusan Hukum              | 081345678901 |
+| 000000000004 | Citra     | F      | Depok          | 2002-01-30 | Jl. Soekarno Hatta No. 15 | 05          | Mahasiswa jurusan Kedokteran         | 081456789012 |
+| 000000000005 | Dewi      | F      | Lampung Tengah | 2001-12-20 | Jl. Sudirman No. 25       | 02          | Mahasiswa jurusan Sastra Inggris     | 081567890123 |
++--------------+-----------+--------+----------------+------------+---------------------------+-------------+--------------------------------------+--------------+
+5 rows in set (0.001 sec)
+
+
+MariaDB [praktikum10_leny]> ALTER TABLE T_Identitas
+    -> ADD COLUMN No_Telp VARCHAR(15);
+Query OK, 0 rows affected (0.015 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+MariaDB [praktikum10_leny]> desc t_identitas;
++--------------+---------------+------+-----+---------+-------+
+| Field        | Type          | Null | Key | Default | Extra |
++--------------+---------------+------+-----+---------+-------+
+| Id_Identitas | char(12)      | NO   | PRI | NULL    |       |
+| Name         | varchar(40)   | NO   |     | NULL    |       |
+| Gender       | enum('M','F') | NO   |     | NULL    |       |
+| Place        | varchar(40)   | NO   |     | NULL    |       |
+| Birthday     | date          | NO   |     | NULL    |       |
+| Address      | varchar(50)   | NO   |     | NULL    |       |
+| Id_Provinsi  | char(2)       | YES  | MUL | NULL    |       |
+| About        | text          | YES  |     | NULL    |       |
+| No_Telp      | varchar(15)   | YES  |     | NULL    |       |
++--------------+---------------+------+-----+---------+-------+
+9 rows in set (0.030 sec)
+
+MariaDB [praktikum10_leny]> CREATE TABLE T_Kabupaten (
+    ->     Id_Kabupaten INT AUTO_INCREMENT PRIMARY KEY,
+    ->     Nama_Kabupaten VARCHAR(50) NOT NULL,
+    ->     Kode_Provinsi CHAR(2),
+    ->     FOREIGN KEY (Kode_Provinsi) REFERENCES T_Provinsi(Kode_Provinsi)
+    -> );
+Query OK, 0 rows affected (0.049 sec)
+
+MariaDB [praktikum10_leny]> desc t_kabupaten;
++----------------+-------------+------+-----+---------+----------------+
+| Field          | Type        | Null | Key | Default | Extra          |
++----------------+-------------+------+-----+---------+----------------+
+| Id_Kabupaten   | int(11)     | NO   | PRI | NULL    | auto_increment |
+| Nama_Kabupaten | varchar(50) | NO   |     | NULL    |                |
+| Kode_Provinsi  | char(2)     | YES  | MUL | NULL    |                |
++----------------+-------------+------+-----+---------+----------------+
+3 rows in set (0.029 sec)
+
+MariaDB [praktikum10_leny]> INSERT INTO T_Kabupaten (Nama_Kabupaten, Kode_Provinsi) VALUES
+    -> ('Bandar Lampung', '01'),
+    -> ('Lampung Tengah', '02'),
+    -> ('Metro', '03'),
+    -> ('Bekasi', '04'),
+    -> ('Depok', '05');
+Query OK, 5 rows affected (0.008 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+MariaDB [praktikum10_leny]> select * from t_kabupaten;
++--------------+----------------+---------------+
+| Id_Kabupaten | Nama_Kabupaten | Kode_Provinsi |
++--------------+----------------+---------------+
+|            6 | Bandar Lampung | 01            |
+|            7 | Lampung Tengah | 02            |
+|            8 | Metro          | 03            |
+|            9 | Bekasi         | 04            |
+|           10 | Depok          | 05            |
++--------------+----------------+---------------+
+5 rows in set (0.001 sec)
+
+MariaDB [praktikum10_leny]> SELECT i.Name, i.Place, p.Nama_Provinsi, k.Nama_Kabupaten
+    -> FROM T_Identitas i
+    -> JOIN T_Provinsi p ON i.Id_Provinsi = p.Kode_Provinsi
+    -> JOIN T_Kabupaten k ON p.Kode_Provinsi = k.Kode_Provinsi
+    -> WHERE i.Name = 'Setiorini'
+    ->   AND p.Nama_Provinsi = 'Lampung'
+    ->   AND i.Place = k.Nama_Kabupaten;
++-----------+----------------+---------------+----------------+
+| Name      | Place          | Nama_Provinsi | Nama_Kabupaten |
++-----------+----------------+---------------+----------------+
+| Setiorini | Lampung Tengah | Lampung       | Lampung Tengah |
++-----------+----------------+---------------+----------------+
+1 row in set (0.001 sec)
+
+MariaDB [praktikum10_leny]>

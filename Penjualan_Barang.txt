@@ -1,0 +1,128 @@
+
+BASIS DATA TUGAS 2
+LENY RAMADHANI SETIAWAN 
+20230801208
+
+Microsoft Windows [Version 10.0.22631.4169]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Users\ASUS Vivobook>cd/xampp/mysql/bin
+
+C:\xampp\mysql\bin>mysql -u root -p
+Enter password:
+Welcome to the MariaDB monitor.  Commands end with ; or \g.
+Your MariaDB connection id is 12
+Server version: 10.4.32-MariaDB mariadb.org binary distribution
+
+Copyright (c) 2000, 2018, Oracle, MariaDB Corporation Ab and others.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+MariaDB [(none)]> create database Penjualan_Barang;
+Query OK, 1 row affected (0.002 sec)
+
+MariaDB [(none)]> Use Penjualan_Barang;
+Database changed
+MariaDB [Penjualan_Barang]> show databases;
++--------------------+
+| Database           |
++--------------------+
+| information_schema |
+| mysql              |
+| nama_database      |
+| orderentry         |
+| penjualan_barang   |
+| performance_schema |
+| phpmyadmin         |
+| praktikum          |
+| test               |
++--------------------+
+9 rows in set (0.001 sec)
+
+MariaDB [Penjualan_Barang]> CREATE TABLE pelanggan(
+    -> id_Pelanggan INT NOT NULL,
+    -> Nama VARCHAR(50) NOT NULL,
+    -> Alamat VARCHAR(30) NULL,
+    -> Pekerjaan VARCHAR(20) NULL,
+    -> No_Ktp INT NOT NULL,
+    -> No_telp INT NOT NULL);
+Query OK, 0 rows affected (0.017 sec)
+
+MariaDB [Penjualan_Barang]> CREATE TABLE Nota_Penjualan(
+    -> id_Nota CHAR(4) NOT NULL PRIMARY KEY,
+    -> Tgl_Nota INT NOT NULL,
+    -> Total INT NOT NULL,
+    -> id_Pelanggan INT NOT NULL);
+Query OK, 0 rows affected (0.049 sec)
+
+MariaDB [Penjualan_Barang]> CREATE TABLE Detail_Jual(
+    -> id_Nota CHAR(4) NOT NULL PRIMARY KEY,
+    -> id_Barang CHAR(5) NOT NULL,
+    ->  Jumlah INT NOT NULL,
+    ->  Harga INT NOT NULL);
+Query OK, 0 rows affected (0.016 sec)
+
+MariaDB [Penjualan_Barang]>  CREATE TABLE Barang(
+    ->  id_Barang CHAR(4) NOT NULL PRIMARY KEY,
+    -> Nama_Barang VARCHAR(50) NOT NULL,
+    ->  Harga INT NOT NULL,
+    -> Stok VARCHAR(10) NULL);
+Query OK, 0 rows affected (0.017 sec)
+
+MariaDB [Penjualan_Barang]> show tables;
++----------------------------+
+| Tables_in_penjualan_barang |
++----------------------------+
+| barang                     |
+| detail_jual                |
+| nota_penjualan             |
+| pelanggan                  |
++----------------------------+
+4 rows in set (0.001 sec)
+
+MariaDB [Penjualan_Barang]> DESC Barang;
++-------------+-------------+------+-----+---------+-------+
+| Field       | Type        | Null | Key | Default | Extra |
++-------------+-------------+------+-----+---------+-------+
+| id_Barang   | char(4)     | NO   | PRI | NULL    |       |
+| Nama_Barang | varchar(50) | NO   |     | NULL    |       |
+| Harga       | int(11)     | NO   |     | NULL    |       |
+| Stok        | int(11)     | NO   |     | NULL    |       |
++-------------+-------------+------+-----+---------+-------+
+4 rows in set (0.023 sec)
+
+MariaDB [Penjualan_Barang]> DESC detail_jual
+    -> ;
++-----------+---------+------+-----+---------+-------+
+| Field     | Type    | Null | Key | Default | Extra |
++-----------+---------+------+-----+---------+-------+
+| id_Nota   | char(4) | NO   | PRI | NULL    |       |
+| id_Barang | char(5) | NO   |     | NULL    |       |
+| Jumlah    | int(11) | NO   |     | NULL    |       |
+| Harga     | int(11) | NO   |     | NULL    |       |
++-----------+---------+------+-----+---------+-------+
+4 rows in set (0.026 sec)
+
+MariaDB [Penjualan_Barang]> DESC Nota_Penjualan;
++--------------+---------+------+-----+---------+-------+
+| Field        | Type    | Null | Key | Default | Extra |
++--------------+---------+------+-----+---------+-------+
+| id_Nota      | char(4) | NO   | PRI | NULL    |       |
+| Tgl_Nota     | int(11) | NO   |     | NULL    |       |
+| Total        | int(11) | NO   |     | NULL    |       |
+| id_Pelanggan | int(11) | NO   |     | NULL    |       |
++--------------+---------+------+-----+---------+-------+
+4 rows in set (0.030 sec)
+
+MariaDB [Penjualan_Barang]> DESC Pelanggan;
++--------------+-------------+------+-----+---------+-------+
+| Field        | Type        | Null | Key | Default | Extra |
++--------------+-------------+------+-----+---------+-------+
+| id_Pelanggan | int(11)     | NO   |     | NULL    |       |
+| Nama         | varchar(50) | NO   |     | NULL    |       |
+| Alamat       | varchar(30) | YES  |     | NULL    |       |
+| Pekerjaan    | varchar(20) | YES  |     | NULL    |       |
+| No_Ktp       | int(11)     | NO   |     | NULL    |       |
+| No_telp      | int(11)     | NO   |     | NULL    |       |
++--------------+-------------+------+-----+---------+-------+
+6 rows in set (0.034 sec)

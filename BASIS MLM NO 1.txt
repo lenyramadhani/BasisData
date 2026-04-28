@@ -1,0 +1,433 @@
+Microsoft Windows [Version 10.0.22631.4460]
+(c) Microsoft Corporation. All rights reserved.
+
+C:\Users\ASUS Vivobook>cd/xampp/mysql/bin
+
+C:\xampp\mysql\bin>mysql -u "lenyrmdh" -p
+Enter password: ***********
+Welcome to the MariaDB monitor.  Commands end with ; or \g.
+Your MariaDB connection id is 16
+Server version: 10.4.32-MariaDB mariadb.org binary distribution
+
+Copyright (c) 2000, 2018, Oracle, MariaDB Corporation Ab and others.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+SOAL
+------------------------------------------------------------------------------------------------------------------------------------------------
+(1). Pilihlah salah satu kasus di atas, selanjutnya rancanglah struktur masing-masing tabel, dengan 
+syarat tabel yang dirancang memenuhi kriteria Normalisasi 3 NF. 
+------------------------------------------------------------------------------------------------------------------------------------------------
+(3). Isi sampel data masin-masing tabel minimal 5 data 
+------------------------------------------------------------------------------------------------------------------------------------------------
+
+MariaDB [(none)]> use praktikum11;
+Database changed
+MariaDB [praktikum11]> show tables;
++-----------------------+
+| Tables_in_praktikum11 |
++-----------------------+
+| agama                 |
+| dosen                 |
+| dpa                   |
+| fakultas              |
+| jadwal_kuliah         |
+| kelas                 |
+| krs                   |
+| mahasiswa             |
+| matakuliah            |
+| program_studi         |
+| provinsi              |
++-----------------------+
+11 rows in set (0.001 sec)
+
+-- Tabel Mahasiswa
+CREATE TABLE Mahasiswa (
+    Id INT PRIMARY KEY AUTO_INCREMENT,
+    NIM VARCHAR(10) NOT NULL,
+    Nama VARCHAR(50) NOT NULL
+);
+
+INSERT INTO Mahasiswa (Id, NIM, Nama) VALUES
+(1, 'M001', 'Ali'),
+(2, 'M002', 'Budi'),
+(3, 'M003', 'Citra');
+  
+MariaDB [praktikum11]> desc mahasiswa;
++-------+-------------+------+-----+---------+----------------+
+| Field | Type        | Null | Key | Default | Extra          |
++-------+-------------+------+-----+---------+----------------+
+| Id    | int(11)     | NO   | PRI | NULL    | auto_increment |
+| NIM   | varchar(10) | NO   |     | NULL    |                |
+| Nama  | varchar(50) | NO   |     | NULL    |                |
++-------+-------------+------+-----+---------+----------------+
+3 rows in set (0.024 sec)
+
+MariaDB [praktikum11]> select * from mahasiswa;
++----+------+-------+
+| Id | NIM  | Nama  |
++----+------+-------+
+|  1 | M001 | Ali   |
+|  2 | M002 | Budi  |
+|  3 | M003 | Citra |
++----+------+-------+
+3 rows in set (0.001 sec)
+
+-- Tabel Dosen
+CREATE TABLE Dosen (
+    Id INT PRIMARY KEY AUTO_INCREMENT,
+    Nama_Dosen VARCHAR(50) NOT NULL
+);
+
+INSERT INTO Dosen (Id, Nama_Dosen) VALUES
+(1, 'Dr. Ahmad'),
+(2, 'Dr. Budi'),
+(3, 'Dr. Citra');
+
+MariaDB [praktikum11]> desc dosen;
++------------+-------------+------+-----+---------+----------------+
+| Field      | Type        | Null | Key | Default | Extra          |
++------------+-------------+------+-----+---------+----------------+
+| Id         | int(11)     | NO   | PRI | NULL    | auto_increment |
+| Nama_Dosen | varchar(50) | NO   |     | NULL    |                |
+| Jabatan    | varchar(50) | YES  |     | NULL    |                |
++------------+-------------+------+-----+---------+----------------+
+3 rows in set (0.025 sec)
+
+MariaDB [praktikum11]> select * from dosen;
++----+------------+-------------------+
+| Id | Nama_Dosen | Jabatan           |
++----+------------+-------------------+
+|  1 | Dr. Ahmad  | Dosen Tetap       |
+|  2 | Dr. Budi   | Dosen Tidak Tetap |
+|  3 | Dr. Citra  | Dosen Tetap       |
++----+------------+-------------------+
+3 rows in set (0.001 sec)
+
+-- Tabel KRS
+CREATE TABLE KRS (
+    Id INT PRIMARY KEY AUTO_INCREMENT,
+    Mahasiswa_Id INT NOT NULL,
+    Dosen_Id INT NOT NULL,
+    Semester INT NOT NULL,
+    FOREIGN KEY (Mahasiswa_Id) REFERENCES Mahasiswa(Id),
+    FOREIGN KEY (Dosen_Id) REFERENCES Dosen(Id)
+);
+
+INSERT INTO KRS (Id, Mahasiswa_Id, Dosen_Id, Semester) VALUES
+(1, 1, 1, 1),
+(2, 2, 2, 2),
+(3, 3, 3, 3);
+
+MariaDB [praktikum11]> desc krs;
++--------------+---------+------+-----+---------+----------------+
+| Field        | Type    | Null | Key | Default | Extra          |
++--------------+---------+------+-----+---------+----------------+
+| Id           | int(11) | NO   | PRI | NULL    | auto_increment |
+| Mahasiswa_Id | int(11) | NO   | MUL | NULL    |                |
+| Dosen_Id     | int(11) | NO   | MUL | NULL    |                |
+| Semester     | int(11) | NO   |     | NULL    |                |
++--------------+---------+------+-----+---------+----------------+
+4 rows in set (0.027 sec)
+
+MariaDB [praktikum11]> select * from krs;
++----+--------------+----------+----------+
+| Id | Mahasiswa_Id | Dosen_Id | Semester |
++----+--------------+----------+----------+
+|  1 |            1 |        1 |        1 |
+|  2 |            2 |        2 |        2 |
+|  3 |            3 |        3 |        3 |
++----+--------------+----------+----------+
+3 rows in set (0.001 sec)
+
+MariaDB [praktikum11]> -- Tabel Matakuliah
+MariaDB [praktikum11]> CREATE TABLE Matakuliah (
+    ->     Id INT PRIMARY KEY AUTO_INCREMENT,
+    ->     Kode_MK VARCHAR(10) NOT NULL,
+    ->     Nama_MK VARCHAR(50) NOT NULL,
+    ->     SKS INT NOT NULL
+    -> );
+Query OK, 0 rows affected (0.016 sec)
+
+MariaDB [praktikum11]> INSERT INTO Matakuliah (Id, Kode_MK, Nama_MK, SKS) VALUES
+    -> (1, 'MK001', 'Pemrograman Web', 3),
+    -> (2, 'MK002', 'Basis Data', 3),
+    -> (3, 'MK003', 'Sistem Operasi', 2);
+Query OK, 3 rows affected (0.003 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+MariaDB [praktikum11]> desc matakuliah;
++---------+-------------+------+-----+---------+----------------+
+| Field   | Type        | Null | Key | Default | Extra          |
++---------+-------------+------+-----+---------+----------------+
+| Id      | int(11)     | NO   | PRI | NULL    | auto_increment |
+| Kode_MK | varchar(10) | NO   |     | NULL    |                |
+| Nama_MK | varchar(50) | NO   |     | NULL    |                |
+| SKS     | int(11)     | NO   |     | NULL    |                |
++---------+-------------+------+-----+---------+----------------+
+4 rows in set (0.024 sec)
+
+MariaDB [praktikum11]> select * from matakuliah;
++----+---------+-----------------+-----+
+| Id | Kode_MK | Nama_MK         | SKS |
++----+---------+-----------------+-----+
+|  1 | MK001   | Pemrograman Web |   3 |
+|  2 | MK002   | Basis Data      |   3 |
+|  3 | MK003   | Sistem Operasi  |   2 |
++----+---------+-----------------+-----+
+3 rows in set (0.001 sec)
+
+MariaDB [praktikum11]> -- Tabel Program_Studi
+MariaDB [praktikum11]> CREATE TABLE Program_Studi (
+    ->     Id INT PRIMARY KEY AUTO_INCREMENT,
+    ->     Nama_Prodi VARCHAR(50) NOT NULL
+    -> );
+Query OK, 0 rows affected (0.007 sec)
+
+MariaDB [praktikum11]> INSERT INTO Program_Studi (Id, Nama_Prodi) VALUES
+    -> (1, 'Informatika'),
+    -> (2, 'Sistem Informasi'),
+    -> (3, 'Teknik Elektro');
+Query OK, 3 rows affected (0.003 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+MariaDB [praktikum11]> desc program_studi;
++-------------+-------------+------+-----+---------+----------------+
+| Field       | Type        | Null | Key | Default | Extra          |
++-------------+-------------+------+-----+---------+----------------+
+| Id          | int(11)     | NO   | PRI | NULL    | auto_increment |
+| Nama_Prodi  | varchar(50) | NO   |     | NULL    |                |
+| Fakultas_Id | int(11)     | YES  |     | NULL    |                |
++-------------+-------------+------+-----+---------+----------------+
+3 rows in set (0.033 sec)
+
+MariaDB [praktikum11]> select * from program_studi;
++----+------------------+-------------+
+| Id | Nama_Prodi       | Fakultas_Id |
++----+------------------+-------------+
+|  1 | Informatika      |           1 |
+|  2 | Sistem Informasi |           2 |
+|  3 | Teknik Elektro   |           3 |
++----+------------------+-------------+
+3 rows in set (0.001 sec)
+
+MariaDB [praktikum11]> -- Tabel Fakultas
+MariaDB [praktikum11]> CREATE TABLE Fakultas (
+    ->     Id INT PRIMARY KEY AUTO_INCREMENT,
+    ->     Nama_Fakultas VARCHAR(50) NOT NULL
+    -> );
+Query OK, 0 rows affected (0.007 sec)
+
+MariaDB [praktikum11]>
+MariaDB [praktikum11]> INSERT INTO Fakultas (Id, Nama_Fakultas) VALUES
+    -> (1, 'Fakultas Ilmu Komputer'),
+    -> (2, 'Fakultas Teknik'),
+    -> (3, 'Fakultas Ekonomi');
+Query OK, 3 rows affected (0.003 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+MariaDB [praktikum11]> desc fakultas;
++---------------+-------------+------+-----+---------+----------------+
+| Field         | Type        | Null | Key | Default | Extra          |
++---------------+-------------+------+-----+---------+----------------+
+| Id            | int(11)     | NO   | PRI | NULL    | auto_increment |
+| Nama_Fakultas | varchar(50) | NO   |     | NULL    |                |
+| Akreditasi    | varchar(10) | YES  |     | NULL    |                |
++---------------+-------------+------+-----+---------+----------------+
+3 rows in set (0.029 sec)
+
+MariaDB [praktikum11]> select * from fakultas;
++----+------------------------+------------+
+| Id | Nama_Fakultas          | Akreditasi |
++----+------------------------+------------+
+|  1 | Fakultas Ilmu Komputer | A          |
+|  2 | Fakultas Teknik        | B          |
+|  3 | Fakultas Ekonomi       | A          |
++----+------------------------+------------+
+3 rows in set (0.001 sec)
+
+MariaDB [praktikum11]> -- Tabel Provinsi
+MariaDB [praktikum11]> CREATE TABLE Provinsi (
+    ->     Id INT PRIMARY KEY AUTO_INCREMENT,
+    ->     Nama_Provinsi VARCHAR(50) NOT NULL
+    -> );
+Query OK, 0 rows affected (0.007 sec)
+
+MariaDB [praktikum11]> INSERT INTO Provinsi (Id, Nama_Provinsi) VALUES
+    -> (1, 'Jawa Barat'),
+    -> (2, 'DKI Jakarta'),
+    -> (3, 'Bali');
+Query OK, 3 rows affected (0.003 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+MariaDB [praktikum11]> desc provinsi;
++---------------+-------------+------+-----+---------+----------------+
+| Field         | Type        | Null | Key | Default | Extra          |
++---------------+-------------+------+-----+---------+----------------+
+| Id            | int(11)     | NO   | PRI | NULL    | auto_increment |
+| Nama_Provinsi | varchar(50) | NO   |     | NULL    |                |
+| Kode_Provinsi | varchar(10) | YES  |     | NULL    |                |
++---------------+-------------+------+-----+---------+----------------+
+3 rows in set (0.029 sec)
+
+MariaDB [praktikum11]> select * from provinsi;
++----+---------------+---------------+
+| Id | Nama_Provinsi | Kode_Provinsi |
++----+---------------+---------------+
+|  1 | Jawa Barat    | JBR           |
+|  2 | DKI Jakarta   | DKI           |
+|  3 | Bali          | BAL           |
++----+---------------+---------------+
+3 rows in set (0.001 sec)
+
+MariaDB [praktikum11]> -- Tabel Kelas
+MariaDB [praktikum11]> CREATE TABLE Kelas (
+    ->     Id INT PRIMARY KEY AUTO_INCREMENT,
+    ->     Nama_Kelas VARCHAR(10) NOT NULL,
+    ->     Matakuliah_Id INT NOT NULL,
+    ->     Dosen_Id INT NOT NULL,
+    ->     Semester INT NOT NULL,
+    ->     FOREIGN KEY (Matakuliah_Id) REFERENCES Matakuliah(Id),
+    ->     FOREIGN KEY (Dosen_Id) REFERENCES Dosen(Id)
+    -> );
+Query OK, 0 rows affected (0.031 sec)
+
+MariaDB [praktikum11]> INSERT INTO Kelas (Id, Nama_Kelas, Matakuliah_Id, Dosen_Id, Semester) VALUES
+    -> (1, 'Kelas A', 1, 1, 1),
+    -> (2, 'Kelas B', 2, 2, 2),
+    -> (3, 'Kelas C', 3, 3, 3);
+Query OK, 3 rows affected (0.003 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+MariaDB [praktikum11]> desc kelas;
++---------------+-------------+------+-----+---------+----------------+
+| Field         | Type        | Null | Key | Default | Extra          |
++---------------+-------------+------+-----+---------+----------------+
+| Id            | int(11)     | NO   | PRI | NULL    | auto_increment |
+| Nama_Kelas    | varchar(10) | NO   |     | NULL    |                |
+| Matakuliah_Id | int(11)     | NO   | MUL | NULL    |                |
+| Dosen_Id      | int(11)     | NO   | MUL | NULL    |                |
+| Semester      | int(11)     | NO   |     | NULL    |                |
++---------------+-------------+------+-----+---------+----------------+
+5 rows in set (0.031 sec)
+
+MariaDB [praktikum11]> select * from kelas;
++----+------------+---------------+----------+----------+
+| Id | Nama_Kelas | Matakuliah_Id | Dosen_Id | Semester |
++----+------------+---------------+----------+----------+
+|  1 | Kelas A    |             1 |        1 |        1 |
+|  2 | Kelas B    |             2 |        2 |        2 |
+|  3 | Kelas C    |             3 |        3 |        3 |
++----+------------+---------------+----------+----------+
+3 rows in set (0.001 sec)
+
+MariaDB [praktikum11]> -- Tabel DPA (Dosen Pembimbing Akademik)
+MariaDB [praktikum11]> CREATE TABLE DPA (
+    ->     Id INT PRIMARY KEY AUTO_INCREMENT,
+    ->     Mahasiswa_Id INT NOT NULL,
+    ->     Dosen_Id INT NOT NULL,
+    ->     Tahun_akademik VARCHAR(10) NOT NULL,
+    ->     FOREIGN KEY (Mahasiswa_Id) REFERENCES Mahasiswa(Id),
+    ->     FOREIGN KEY (Dosen_Id) REFERENCES Dosen(Id)
+    -> );
+Query OK, 0 rows affected (0.033 sec)
+
+MariaDB [praktikum11]> INSERT INTO DPA (Id, Mahasiswa_Id, Dosen_Id, Tahun_akademik) VALUES
+    -> (1, 1, 1, '2024/2025'),
+    -> (2, 2, 2, '2024/2025'),
+    -> (3, 3, 3, '2024/2025');
+Query OK, 3 rows affected (0.005 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+MariaDB [praktikum11]> desc dpa;
++----------------+-------------+------+-----+---------+----------------+
+| Field          | Type        | Null | Key | Default | Extra          |
++----------------+-------------+------+-----+---------+----------------+
+| Id             | int(11)     | NO   | PRI | NULL    | auto_increment |
+| Mahasiswa_Id   | int(11)     | NO   | MUL | NULL    |                |
+| Dosen_Id       | int(11)     | NO   | MUL | NULL    |                |
+| Tahun_akademik | varchar(10) | NO   |     | NULL    |                |
++----------------+-------------+------+-----+---------+----------------+
+4 rows in set (0.021 sec)
+
+MariaDB [praktikum11]> select * from dpa;
++----+--------------+----------+----------------+
+| Id | Mahasiswa_Id | Dosen_Id | Tahun_akademik |
++----+--------------+----------+----------------+
+|  1 |            1 |        1 | 2024/2025      |
+|  2 |            2 |        2 | 2024/2025      |
+|  3 |            3 |        3 | 2024/2025      |
++----+--------------+----------+----------------+
+3 rows in set (0.001 sec)
+
+MariaDB [praktikum11]> -- Tabel Agama
+MariaDB [praktikum11]> CREATE TABLE Agama (
+    ->     Id INT PRIMARY KEY AUTO_INCREMENT,
+    ->     Nama_Agama VARCHAR(20) NOT NULL
+    -> );
+Query OK, 0 rows affected (0.012 sec)
+
+MariaDB [praktikum11]> INSERT INTO Agama (Id, Nama_Agama) VALUES
+    -> (1, 'Islam'),
+    -> (2, 'Kristen'),
+    -> (3, 'Hindu');
+Query OK, 3 rows affected (0.003 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+MariaDB [praktikum11]> desc agama;
++------------+-------------+------+-----+---------+----------------+
+| Field      | Type        | Null | Key | Default | Extra          |
++------------+-------------+------+-----+---------+----------------+
+| Id         | int(11)     | NO   | PRI | NULL    | auto_increment |
+| Nama_Agama | varchar(20) | NO   |     | NULL    |                |
+| Tuhan      | varchar(50) | NO   |     | NULL    |                |
++------------+-------------+------+-----+---------+----------------+
+3 rows in set (0.031 sec)
+
+MariaDB [praktikum11]> select * from agama;
++----+------------+---------------+
+| Id | Nama_Agama | Tuhan         |
++----+------------+---------------+
+|  4 | Islam      | Allah         |
+|  5 | Kristen    | Yesus Kristus |
+|  6 | Hindu      | Brahman       |
++----+------------+---------------+
+3 rows in set (0.001 sec)
+
+MariaDB [praktikum11]> -- Tabel Jadwal_Kuliah
+MariaDB [praktikum11]> CREATE TABLE Jadwal_Kuliah (
+    ->     Id INT PRIMARY KEY AUTO_INCREMENT,
+    ->     Kelas_Id INT NOT NULL,
+    ->     Hari VARCHAR(10) NOT NULL,
+    ->     Jam TIME NOT NULL,
+    ->     FOREIGN KEY (Kelas_Id) REFERENCES Kelas(Id)
+    -> );
+Query OK, 0 rows affected (0.022 sec)
+
+MariaDB [praktikum11]> INSERT INTO Jadwal_Kuliah (Id, Kelas_Id, Hari, Jam) VALUES
+    -> (1, 1, 'Senin', '08:00:00'),
+    -> (2, 2, 'Selasa', '10:00:00'),
+    -> (3, 3, 'Rabu', '13:00:00');
+Query OK, 3 rows affected (0.003 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+MariaDB [praktikum11]> desc jadwal_kuliah;
++----------+-------------+------+-----+---------+----------------+
+| Field    | Type        | Null | Key | Default | Extra          |
++----------+-------------+------+-----+---------+----------------+
+| Id       | int(11)     | NO   | PRI | NULL    | auto_increment |
+| Kelas_Id | int(11)     | NO   | MUL | NULL    |                |
+| Hari     | varchar(10) | NO   |     | NULL    |                |
+| Jam      | time        | NO   |     | NULL    |                |
++----------+-------------+------+-----+---------+----------------+
+4 rows in set (0.024 sec)
+
+MariaDB [praktikum11]> select * from jadwal_kuliah;
++----+----------+--------+----------+
+| Id | Kelas_Id | Hari   | Jam      |
++----+----------+--------+----------+
+|  1 |        1 | Senin  | 08:00:00 |
+|  2 |        2 | Selasa | 10:00:00 |
+|  3 |        3 | Rabu   | 13:00:00 |
++----+----------+--------+----------+
+3 rows in set (0.001 sec)
